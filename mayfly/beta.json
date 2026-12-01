@@ -1,18 +1,27 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261202,
-  "ota_version": "CPH2653_17.0.0.102_mayfly_20261202",
-  "rom_version": "CPH2653_17.0.0.102(EX01) Beta",
+  "version_code": 20261203,
+  "ota_version": "CPH2653_17.0.0.102_mayfly_20261203_beta_test",
+  "rom_version": "CPH2653_17.0.0.102(EX01) Beta Test",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 Beta • Mayfly",
+  "title": "ColorOS 17.0 Beta Test • Mayfly (1.5 MB)",
   "security_patch": "2026-10-05",
   "ota_type": "patch",
   "changelog_url": "",
   "changelog": [
-    "Kênh Beta ColorOS 17 cho Xiaomi 12S (mayfly) đã sẵn sàng.",
-    "Các bản thử nghiệm Beta mới sẽ xuất hiện trực tiếp trong Cài đặt → Cập nhật phần mềm khi bạn chọn tham gia Chương trình Beta."
+    "Gói OTA giả lập (~1.5 MB) dùng để test luồng tải về, kiểm tra SHA-256/MD5 và tự động flash trong OrangeFox/TWRP.",
+    "An toàn 100%: KHÔNG ghi đè bất kỳ phân vùng nào (giữ nguyên system, vendor, kernel DoraCore và /data).",
+    "Sau khi flash xong, máy sẽ tự động khởi động lại vào Android."
   ],
-  "packages": []
+  "packages": [
+    {
+      "name": "ColorOS17-mayfly-beta-test-v20261203",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261203-beta-test/ColorOS17-mayfly-beta-test-v20261203.zip",
+      "size": 1573936,
+      "md5": "7177d9657e93602016f4798ef47f75eb",
+      "sha256": "d9e8b30870832f714676a92269d4ba46f1269e8e2302a125671cf038a72a0a56"
+    }
+  ]
 }
