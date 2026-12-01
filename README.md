@@ -1,9 +1,12 @@
 # ColorOS-OTA
 
-OTA manifests and GitHub Releases packages for ColorOS 17 Xiaomi ports (using stock ColorOS 17 `OTA.apk` + TWRP `OpenRecoveryScript`).
+OTA update feeds and release assets for ColorOS 17 custom ports (100% stock ColorOS `OTA.apk` UI + automatic OrangeFox/TWRP flashing).
 
-## Device Feeds
-- **Xiaomi 12S (`mayfly`):** `https://raw.githubusercontent.com/dopaemon/ColorOS-OTA/main/mayfly/ota.json`
+## Channels (`mayfly` — Xiaomi 12S)
 
-## Publishing an Update
-See [`ota-bridge/README.md`](https://github.com/dopaemon/ColorOS-mayfly/blob/lineage-base/ota-bridge/README.md) for single-command Patch OTA (preserves custom DoraCore kernel) and auto-sliced Full ROM OTA publishing via `mkota.py`.
+| Channel | Manifest URL |
+|---|---|
+| **Official (Stable)** | `https://raw.githubusercontent.com/dopaemon/ColorOS-OTA/main/mayfly/ota.json` |
+| **Beta Program** | `https://raw.githubusercontent.com/dopaemon/ColorOS-OTA/main/mayfly/beta.json` |
+
+Switch between **Official** and **Beta** directly on the device under **Settings → About device → ColorOS 17 → `⋮` → Beta Program** (*Chương trình Beta*).

@@ -1,0 +1,18 @@
+{
+  "channel": "beta",
+  "version_type": "Phiên bản Beta",
+  "version_code": 20261202,
+  "ota_version": "CPH2653_17.0.0.102_mayfly_20261202",
+  "rom_version": "CPH2653_17.0.0.102(EX01) Beta",
+  "coloros_version": "ColorOS 17.0",
+  "android_version": "Android 17",
+  "title": "ColorOS 17.0 Beta • Mayfly",
+  "security_patch": "2026-10-05",
+  "ota_type": "patch",
+  "changelog_url": "",
+  "changelog": [
+    "Kênh Beta ColorOS 17 cho Xiaomi 12S (mayfly) đã sẵn sàng.",
+    "Các bản thử nghiệm Beta mới sẽ xuất hiện trực tiếp trong Cài đặt → Cập nhật phần mềm khi bạn chọn tham gia Chương trình Beta."
+  ],
+  "packages": []
+}

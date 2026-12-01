@@ -1,17 +1,18 @@
 {
+  "channel": "stable",
+  "version_type": "Phiên bản chính thức",
   "version_code": 20261202,
   "ota_version": "CPH2653_17.0.0.102_mayfly_20261202",
   "rom_version": "CPH2653_17.0.0.102(EX01)",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 • Mayfly",
+  "title": "ColorOS 17.0 • Mayfly (Chính thức)",
   "security_patch": "2026-10-05",
   "ota_type": "patch",
   "changelog_url": "",
   "changelog": [
-    "Khắc phục sạc nhanh 67W thật qua batterysecret (SHA256-HMAC) và sconfig 10",
-    "Tích hợp cập nhật OTA trực tiếp bằng OTA.apk ColorOS 17 gốc + TWRP OpenRecoveryScript",
-    "Khôi phục GoogleDialer & CalendarGoogle trên bản Global CPH2653"
+    "Khởi tạo hệ thống OTA ColorOS 17 chính chủ (giao diện Settings gốc 100%).",
+    "Hỗ trợ cập nhật 2 kênh Chính thức (ota.json) & Beta (beta.json), cài đặt cục bộ trên máy unlock bootloader và tự động flash qua OrangeFox/TWRP."
   ],
   "packages": []
 }
