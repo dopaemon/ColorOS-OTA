@@ -2,26 +2,27 @@
   "channel": "beta",
   "version_type": "Phiên bản Beta",
   "version_code": 20261203,
-  "ota_version": "CPH2653_17.0.0.102_mayfly_20261203_beta_test",
-  "rom_version": "CPH2653_17.0.0.102(EX01) Beta Test",
+  "ota_version": "CPH2653_17.0.0.102_mayfly_20261203_beta",
+  "rom_version": "CPH2653_17.0.0.102(EX01) Beta",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 Beta Test • Mayfly (1.5 MB)",
+  "title": "ColorOS 17.0 Beta • Mayfly (20261203)",
   "security_patch": "2026-10-05",
   "ota_type": "patch",
   "changelog_url": "",
   "changelog": [
-    "Gói OTA giả lập (~1.5 MB) dùng để test luồng tải về, kiểm tra SHA-256/MD5 và tự động flash trong OrangeFox/TWRP.",
-    "An toàn 100%: KHÔNG ghi đè bất kỳ phân vùng nào (giữ nguyên system, vendor, kernel DoraCore và /data).",
-    "Sau khi flash xong, máy sẽ tự động khởi động lại vào Android."
+    "Gói Patch OTA thật (system_ext ~955 MB) nâng version_code lên 20261203.",
+    "Ghi đè trực tiếp phân vùng system_ext_a qua OrangeFox/TWRP.",
+    "Giữ nguyên 100% kernel 6.6.162-DoraCore, root và toàn bộ dữ liệu /data.",
+    "Hoàn thiện giao diện ColorOS 17 OTA gốc, Chương trình beta 16 ngôn ngữ và Cài đặt cục bộ."
   ],
   "packages": [
     {
-      "name": "ColorOS17-mayfly-beta-test-v20261203",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261203-beta-test/ColorOS17-mayfly-beta-test-v20261203.zip",
-      "size": 1573936,
-      "md5": "7177d9657e93602016f4798ef47f75eb",
-      "sha256": "d9e8b30870832f714676a92269d4ba46f1269e8e2302a125671cf038a72a0a56"
+      "name": "ColorOS17-mayfly-patch-v20261203-beta",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261203-beta/ColorOS17-mayfly-patch-v20261203-beta.zip",
+      "size": 1001785425,
+      "md5": "b9983110311f058ebcc1844cbdbf741d",
+      "sha256": "1e3e4e34402c34a331cf5a2506fad185732e89e0e7804439699e0a3368be4f59"
     }
   ]
 }
