@@ -1,19 +1,27 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261206,
-  "ota_version": "CPH2653_17.0.0.102_cupid_20261206_beta",
+  "version_code": 20261207,
+  "ota_version": "CPH2653_17.0.0.102_cupid_20261207_beta",
   "rom_version": "CPH2653_17.0.0.102(EX01) Beta",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 Beta • Cupid (20261206 + DoraCore 6.6)",
+  "title": "ColorOS 17.0 Beta • Cupid (20261207 + DoraCore Fix)",
   "security_patch": "2026-10-05",
   "ota_type": "patch",
   "changelog_url": "",
   "changelog": [
-    "Kênh Chương trình Beta cho Xiaomi 12 (cupid / SM8450) — đồng bộ 100% tính năng với mayfly v20261206-beta và Kernel DoraCore 6.6.162 NonGKI (hỗ trợ đa thiết bị SM8450/SM8475/SM7475).",
-    "Bao gồm: SDM TryLegacyWCG DISPLAY_P3 Z-order fix (full HWC/SDE), DisplayDeviceConfig cupid, real OP13 GameOpt HAL AIDL V2, ColorOS eBPF Engine, UFS FastDiscard, oplus_linkpower GenL, ultrasonic proximity, genuine 67W batterysecret (platform_device=6) + bypass charging, O-Haptics FIFO 4.2V, Dolby Atmos, AES-256-GCM Face ID, native cupid MiuiCamera OS3.0.4.0.",
-    "Sẵn sàng nhận các bản cập nhật Beta OTA tiếp theo trực tiếp qua Cài đặt -> Giới thiệu thiết bị -> ColorOS 17 -> Chương trình Beta."
+    "Sửa triệt để lỗi tự khởi động lại (Kernel Panic list_add double add trên luồng android.display) do xung đột hook android_vh_alter_mutex_list_add giữa oplus_locking và sched_walt (Rebase-6.6 commit bda500694342).",
+    "Bổ sung bảo vệ an toàn cờ already_on_list/already_on_hb cho cả mutex, rwsem và futex trong oplus_locking + mvp_locking (WALT).",
+    "Cập nhật trọn bộ Kernel DoraCore 6.6.162 NonGKI mới nhất (boot, vendor_boot, dtbo, vendor_dlkm, system_dlkm) và nâng mã phiên bản OTA lên 20261207 (system_ext), giữ nguyên 100% /data và ứng dụng."
   ],
-  "packages": []
+  "packages": [
+    {
+      "name": "ColorOS17-cupid-patch-cupid-v20261207",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261207/ColorOS17-cupid-patch-cupid-v20261207.zip",
+      "size": 1270532423,
+      "md5": "2a85f01811a6d1349805b5f695068368",
+      "sha256": "56c237959f781b20949c8087bcec7e864dc9001f217e8e4455f1bf903dbbddde"
+    }
+  ]
 }
