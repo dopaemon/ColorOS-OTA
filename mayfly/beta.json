@@ -1,29 +1,65 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261204,
-  "ota_version": "CPH2653_17.0.0.102_mayfly_20261204_beta",
+  "version_code": 20261205,
+  "ota_version": "CPH2653_17.0.0.102_mayfly_20261205_beta",
   "rom_version": "CPH2653_17.0.0.102(EX01) Beta",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 Beta • Mayfly (20261204)",
+  "title": "ColorOS 17.0 Beta • Mayfly (20261205 + DoraCore #5)",
   "security_patch": "2026-10-05",
   "ota_type": "patch",
   "changelog_url": "",
   "changelog": [
-    "Nâng cấp kernel 6.6.162-DoraCore tích hợp 5 gói tối ưu OnePlus 13 (100% chuẩn KMI 16,844/16,844 symbol, tương thích WALT + BORE + KernelSU-Next).",
-    "Thêm Oplus UX Assist (/proc/oplus_scheduler), Binder UX Priority & fg_todo (/proc/oplus_binder), Locking UX/OSQ và HANS kernel freezer.",
-    "Thêm bộ tối ưu RAM OnePlus 13 (/proc/oplus_mem: kswapd_opt, mglru_opt, uxmem_opt pool 36MB, dynamic_readahead, proactive_compact).",
-    "Bổ sung 79 rule SELinux CIL (secilc RC=0, 0 neverallow) mở khóa OplusUIFirst (SystemUI/Launcher/SurfaceFlinger) ở chế độ Enforcing.",
-    "Gói Patch OTA tự động flash cả system_ext_a + boot_a qua OrangeFox/TWRP, giữ nguyên 100% dữ liệu /data."
+    "Nhúng sẵn Kernel DoraCore 6.6.162 #5 (KSU-Next v3.4.2 + SUSFS v2.4.0, KMI 16,844/16,844): khôi phục đủ cảm biến nhiệt/BCL (socd, pm8450_tz, 9 thermistor mayfly) & tắt PMIC thừa pmr735b/pm8008i.",
+    "Sửa toàn bộ lỗi race/deadlock/procfs trên 5 gói OP13 (locking mutex/rwsem/futex, oplus_ux, oplus_binder, HANS netlink/netfilter, uxmem_opt) và tắt Simple LMK tránh xung đột lmkd.",
+    "Cập nhật module sạc qti_battery_charger_main.ko (khớp enum ADSP mayfly, nâng trần bypass 3000mA, cân bằng wakelock sạc ngược) + hỗ trợ giới hạn sạc 80-95% & Bypass trên XiaomiCharge.",
+    "Khôi phục cảm biến tiệm cận siêu âm TYPE_PROXIMITY (audio_us_socket_0), bộ đếm bước chân (extStepCounter), cấu hình DisplayDeviceConfig HBM/HDR mayfly và gỡ hook HWC thừa.",
+    "Chặn crash loop CneApp (.qtidataservices/VoWiFi), mã hóa AES-256-GCM & khóa chống dò Face HAL, siết SELinux procfs/face_hal và gia cố OTA Bridge.",
+    "Gói Patch OTA tự động flash đủ system, system_ext, product, vendor, vendor_dlkm, boot (Kernel #5) & dtbo qua OrangeFox/TWRP, giữ nguyên 100% dữ liệu /data."
   ],
   "packages": [
     {
-      "name": "ColorOS17-mayfly-patch-v20261204",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261204/ColorOS17-mayfly-patch-v20261204.zip",
-      "size": 1045833845,
-      "md5": "d0aadc918ece0acc599c0bc0227a11eb",
-      "sha256": "293f1489cb4f9af6d6017e5a9e709216ba28bc4ca002918580d5648fb2a15575"
+      "name": "ColorOS17-mayfly-patch-v20261205-beta-part1of6",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261205-beta/ColorOS17-mayfly-patch-v20261205-beta-part1of6.zip",
+      "size": 1887447119,
+      "md5": "117a6277e45f61ebb586afce8125f1da",
+      "sha256": "03af60ef3323a82d21843567f80b3df4f32191edc8c7ded5d1c5b813575abbae"
+    },
+    {
+      "name": "ColorOS17-mayfly-patch-v20261205-beta-part2of6",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261205-beta/ColorOS17-mayfly-patch-v20261205-beta-part2of6.zip",
+      "size": 1887447122,
+      "md5": "e98905c4ecf114cc5d85246e33c7cf0c",
+      "sha256": "5ced1f4d0c4a71b5dbc330c7b7bd1c99b6d3b7a2b62e14e10ae6a00f5239e2e8"
+    },
+    {
+      "name": "ColorOS17-mayfly-patch-v20261205-beta-part3of6",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261205-beta/ColorOS17-mayfly-patch-v20261205-beta-part3of6.zip",
+      "size": 1856714834,
+      "md5": "51a6de66b64b8e677cd6531ef5adb512",
+      "sha256": "551f10b302a5c61c0e4847b06c098ce23105c1ac2520b98067c38e0ef1bd9b81"
+    },
+    {
+      "name": "ColorOS17-mayfly-patch-v20261205-beta-part4of6",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261205-beta/ColorOS17-mayfly-patch-v20261205-beta-part4of6.zip",
+      "size": 1153886332,
+      "md5": "ac90d8de9ab04e94887848f2904fd021",
+      "sha256": "ad46d85dcb5e488e145771efd3b18017dfacccace9fc808596aef422211c9397"
+    },
+    {
+      "name": "ColorOS17-mayfly-patch-v20261205-beta-part5of6",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261205-beta/ColorOS17-mayfly-patch-v20261205-beta-part5of6.zip",
+      "size": 1887447119,
+      "md5": "23f66b86aa82c9f1fc32e737be1e2fea",
+      "sha256": "73f393ad290242f0bb688b2021c30e21790785e6db359dad3b1f9fea1d99793f"
+    },
+    {
+      "name": "ColorOS17-mayfly-patch-v20261205-beta-part6of6",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/v20261205-beta/ColorOS17-mayfly-patch-v20261205-beta-part6of6.zip",
+      "size": 309655751,
+      "md5": "e19f68a662a7719e663547a660d4e02d",
+      "sha256": "60b8cadcd878e9fb3169beb8b24fc7017b873546668682c940d704131ee2acc7"
     }
   ]
 }
