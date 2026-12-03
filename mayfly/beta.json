@@ -1,27 +1,28 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261207,
-  "ota_version": "CPH2653_17.0.0.102_mayfly_20261207_beta",
-  "rom_version": "CPH2653_17.0.0.102(EX01) Beta",
+  "version_code": 20261208,
+  "ota_version": "CPH2653_17.0.0.102_mayfly_20261208",
+  "rom_version": "CPH2653_17.0.0.102(EX01)",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 Beta • Mayfly (20261207 + DoraCore Fix)",
+  "title": "ColorOS 17.0 • Mayfly (20261208 + DoraCore & OTA Fix)",
   "security_patch": "2026-10-05",
   "ota_type": "patch",
   "changelog_url": "",
   "changelog": [
-    "Sửa triệt để lỗi tự khởi động lại (Kernel Panic list_add double add trên luồng android.display) do xung đột hook android_vh_alter_mutex_list_add giữa oplus_locking và sched_walt (Rebase-6.6 commit bda500694342).",
-    "Bổ sung bảo vệ an toàn cờ already_on_list/already_on_hb cho cả mutex, rwsem và futex trong oplus_locking + mvp_locking (WALT).",
-    "Cập nhật trọn bộ Kernel DoraCore 6.6.162 NonGKI mới nhất (boot, vendor_boot, dtbo, vendor_dlkm, system_dlkm) kèm toàn bộ fix đa thiết bị và nâng mã phiên bản OTA lên 20261207 (system_ext), giữ nguyên 100% /data và ứng dụng."
+    "Sửa triệt để lỗi tự khởi động lại (Kernel Panic list_add double add trên android.display) do xung đột hook android_vh_alter_mutex_list_add giữa oplus_locking và sched_walt (DoraCore 6.6.162 commit bda500694342).",
+    "Sửa lỗi flash Patch OTA trên OrangeFox/TWRP khi phân vùng động tăng kích thước (unmap → resize → map lại device-mapper trước khi ghi).",
+    "Sửa triệt để lỗi ứng dụng OTA báo \"Không có kết nối mạng\" dù đang dùng Wi-Fi (bỏ giới hạn 1 giây làm treo timeout 20s, sửa kiểm tra mạng Wi-Fi/captive-portal/roaming MVNO và thêm CDN dự phòng).",
+    "Cập nhật trọn bộ Kernel DoraCore 6.6.162 + system_ext v20261208 (giữ nguyên 100% /data và ứng dụng)."
   ],
   "packages": [
     {
-      "name": "ColorOS17-mayfly-patch-mayfly-v20261207",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261207/ColorOS17-mayfly-patch-mayfly-v20261207.zip",
-      "size": 1270528328,
-      "md5": "559c6f0fa77a932f8985ee4ad5ce2c28",
-      "sha256": "95fbb47fc5b62eaaefeee73a8ec1565860e61c4ee2b6a0538702c5246ca9c689"
+      "name": "ColorOS17-mayfly-patch-mayfly-v20261208",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261208/ColorOS17-mayfly-patch-mayfly-v20261208.zip",
+      "size": 1270533149,
+      "md5": "9ed894cf9afeb0e25da32281b48ff6da",
+      "sha256": "dc6633d6983eec03448ef97728605437059a8cb58293382ce2178e23b2997529"
     }
   ]
 }
