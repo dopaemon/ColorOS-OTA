@@ -1,28 +1,70 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261208,
-  "ota_version": "CPH2653_17.0.0.102_mayfly_20261208",
+  "version_code": 20261209,
+  "ota_version": "CPH2653_17.0.0.102_mayfly_20261209",
   "rom_version": "CPH2653_17.0.0.102(EX01)",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 • Mayfly (20261208 + DoraCore & OTA Fix)",
+  "title": "ColorOS 17.0 • Mayfly (20261209 + Brightness, OTG & DoraCore 6.6.164)",
   "security_patch": "2026-10-05",
-  "ota_type": "patch",
+  "ota_type": "full",
   "changelog_url": "",
   "changelog": [
-    "Sửa triệt để lỗi tự khởi động lại (Kernel Panic list_add double add trên android.display) do xung đột hook android_vh_alter_mutex_list_add giữa oplus_locking và sched_walt (DoraCore 6.6.162 commit bda500694342).",
-    "Sửa lỗi flash Patch OTA trên OrangeFox/TWRP khi phân vùng động tăng kích thước (unmap → resize → map lại device-mapper trước khi ghi).",
-    "Sửa triệt để lỗi ứng dụng OTA báo \"Không có kết nối mạng\" dù đang dùng Wi-Fi (bỏ giới hạn 1 giây làm treo timeout 20s, sửa kiểm tra mạng Wi-Fi/captive-portal/roaming MVNO và thêm CDN dự phòng).",
-    "Cập nhật trọn bộ Kernel DoraCore 6.6.162 + system_ext v20261208 (giữ nguyên 100% /data và ứng dụng)."
+    "Sửa lỗi thanh trượt độ sáng khi bật/tắt Tiết kiệm pin và đồng nhất độ sáng giữa Cài đặt với Facebook/Chrome/Zalo/YouTube (gỡ DisplayDeviceConfig 0..1 xung đột thang ColorOS, tắt FOSS/ReduceBrightness theo app và PowerSaveBrightnessReduce).",
+    "Tắt ép bật chế độ Siêu tiết kiệm pin ở mức 1% (gỡ os.charge.endurance.mode.support, giữ nguyên Tiết kiệm pin thường).",
+    "Sửa USB OTG trên cả Android và OrangeFox Recovery: cập nhật DoraCore 6.6.164-rc1 (vá UCSI PPM ACK, DWC3 host, bật NTFS3 đọc/ghi ổ NTFS), đồng bộ đủ 261 module kernel cho Recovery và bỏ khóa chế độ peripheral.",
+    "Full OTA giữ nguyên 100% /data và ứng dụng; tự động cập nhật trọn bộ hệ thống + Kernel DoraCore 6.6.164 + OrangeFox Recovery."
   ],
   "packages": [
     {
-      "name": "ColorOS17-mayfly-patch-mayfly-v20261208",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261208/ColorOS17-mayfly-patch-mayfly-v20261208.zip",
-      "size": 1270533149,
-      "md5": "9ed894cf9afeb0e25da32281b48ff6da",
-      "sha256": "dc6633d6983eec03448ef97728605437059a8cb58293382ce2178e23b2997529"
+      "name": "ColorOS17-mayfly-full-mayfly-v20261209-part1of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261209/ColorOS17-mayfly-full-mayfly-v20261209-part1of7.zip",
+      "size": 1058022,
+      "md5": "979d6303b8339ffade4d20b0eca8c01b",
+      "sha256": "0c69722d6204dc3bfe5ec3edcce732a83b326ec688ff2e14936658e1bd7517ae"
+    },
+    {
+      "name": "ColorOS17-mayfly-full-mayfly-v20261209-part2of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261209/ColorOS17-mayfly-full-mayfly-v20261209-part2of7.zip",
+      "size": 1887446251,
+      "md5": "3fb49ee88ab38ca5502db99b44e8b863",
+      "sha256": "5403df4c2abdf8802a3e07b152ea16b9fbeff8081e7c92e5e71a1927ac368046"
+    },
+    {
+      "name": "ColorOS17-mayfly-full-mayfly-v20261209-part3of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261209/ColorOS17-mayfly-full-mayfly-v20261209-part3of7.zip",
+      "size": 1887446254,
+      "md5": "7349986748b15e1d0122743f67dc23ba",
+      "sha256": "503376f27f3433865eeccf82b1568146cfbe1a924b0b5a6bd3bd693ded8a1adc"
+    },
+    {
+      "name": "ColorOS17-mayfly-full-mayfly-v20261209-part4of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261209/ColorOS17-mayfly-full-mayfly-v20261209-part4of7.zip",
+      "size": 1856713966,
+      "md5": "0601786c087a2dcd9fd2be86d55ffe77",
+      "sha256": "284bc25b9c349c7a9273f313c12b417cd74c6f92b983284186d2929a2337ac97"
+    },
+    {
+      "name": "ColorOS17-mayfly-full-mayfly-v20261209-part5of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261209/ColorOS17-mayfly-full-mayfly-v20261209-part5of7.zip",
+      "size": 1156785422,
+      "md5": "938484c1317f0010c3b1473ea4cb0ae3",
+      "sha256": "ebc7296cd109e19fcb346681457740a8c348a371407763a2ebe74e1127356766"
+    },
+    {
+      "name": "ColorOS17-mayfly-full-mayfly-v20261209-part6of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261209/ColorOS17-mayfly-full-mayfly-v20261209-part6of7.zip",
+      "size": 1887446254,
+      "md5": "397162c29372e5c5dd1f8e3bb256522f",
+      "sha256": "03a0b908e2958127ab79b5a126292bd74c19aff31d30b5c3658d966cf9f611c3"
+    },
+    {
+      "name": "ColorOS17-mayfly-full-mayfly-v20261209-part7of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261209/ColorOS17-mayfly-full-mayfly-v20261209-part7of7.zip",
+      "size": 484345427,
+      "md5": "6e84ffefb749cc152ea5542b360ad724",
+      "sha256": "4bfeac6924f47367a6f67df42c64ac9a66c467e68bfa442e074cba5da37e0547"
     }
   ]
 }
