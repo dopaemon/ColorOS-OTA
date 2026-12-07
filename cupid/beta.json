@@ -1,70 +1,69 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261212,
-  "ota_version": "CPH2653_17.0.0.102_cupid_20261212",
+  "version_code": 20261213,
+  "ota_version": "CPH2653_17.0.0.102_cupid_20261213",
   "rom_version": "CPH2653_17.0.0.102(EX01)",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 • Cupid (20261212 + FOD Anim, ColorTemp & Brightness Fix)",
+  "title": "ColorOS 17.0 • Cupid (20261213 + Screen-Off FOD & Brightness Curve Fix)",
   "security_patch": "2026-10-05",
   "ota_type": "full",
   "changelog_url": "",
   "changelog": [
-    "Sửa triệt để lỗi cảm biến vân tay trong màn hình (FOD) chỉ hiện vòng tròn trắng mà không chạy hiệu ứng ColorOS 17: bổ sung gửi sự kiện SensorOverlays.show(8/9) từ XiaomiFod để kích hoạt đầy đủ hiệu ứng FOD ColorOS 17 (WaterRipple/HuanYing/âm thanh chạm), chống lặp sự kiện chạm kép theo downTime và nâng cờ IDisplayPanelFeature(0xd3) lên 0x410 (LOCAL_HBM | LOCAL_HBM_ACCEL) giúp lớp OnScreenFingerprintPressedIcon trong suốt mà vẫn giữ bản sửa lỗi màn hình tối ở độ sáng tối thiểu.",
-    "Tăng biên độ hiệu ứng Nhiệt độ màu màn hình (XiaomiRgbBallBoost) trong Cài đặt -> Chế độ màu màn hình để mắt người nhận rõ sắc ấm/lạnh thay vì thay đổi quá nhỏ.",
-    "Khắc phục triệt để tình trạng mở Facebook (hoặc nội dung HDR/EDR) khi đang để độ sáng cao nhất bị giảm sáng giao diện (tắt ro.oplus.display.edr.enable không tương thích trên DPU Xiaomi).",
-    "Tích hợp sẵn kernel DoraCore 6.6.164-rc1 + OrangeFox Recovery (đồng bộ 261 module, giữ nguyên 100% /data), bổ sung SELinux cameraserver và đồng bộ ASSETS_REPO sang dopaemon/ColorOS-SM8450."
+    "Sửa triệt để lỗi thanh trượt độ sáng màn hình từ 50% đến 100% gần như không thay đổi: bổ sung XiaomiBrightnessCurve ánh xạ đường cong độ sáng cảm nhận ColorOS (mPanelNits) sang dải DBV tuyến tính của tấm nền TCL CSOT 42_02_0a (0%–100% thủ công mượt đều theo CIE L* từ 3–500 nit / DBV 14–2047; ngoài nắng HBM tự động lên 500–900 nit / DBV 2048–4095).",
+    "Sửa lỗi vân tay trong màn hình (FOD) không hoạt động khi tắt màn hình: kích hoạt cờ oplus.hardware.fingerprint.unlock_without_icon.support giúp ColorOS giữ phiên xác thực vân tay khi tắt màn, kết nối cảm biến chạm màn tắt org.lineageos.sensor.udfps qua XiaomiFodScreenOff, cấp nguồn tấm nền đồng bộ trước khi bật local_hbm (tránh -EAGAIN) và tự trả màn hình về trạng thái tắt/AOD khi xác thực thất bại hoặc nhấc tay.",
+    "Giữ nguyên toàn bộ cải tiến từ 20261212 (hiệu ứng FOD ColorOS 17, nhiệt độ màu RGB, chống giảm sáng khi mở Facebook/EDR) và kernel DoraCore 6.6.164-rc1 + OrangeFox Recovery."
   ],
   "packages": [
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261212-part1of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261212/ColorOS17-cupid-full-cupid-v20261212-part1of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261213-part1of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261213/ColorOS17-cupid-full-cupid-v20261213-part1of7.zip",
       "size": 1058021,
-      "md5": "eca9dfb74033363f6299efc5154050c1",
-      "sha256": "dc4894bcf838dd6b2e0de888f015580f25f98b2b2e90e5b53458dda4f13ddcdc"
+      "md5": "ec705e82b4b6449ac777946787b1b0a7",
+      "sha256": "c7ee9969be90a8095814c2a3cd3a78eb205e216c16a425270c61d9ff43868ca9"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261212-part2of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261212/ColorOS17-cupid-full-cupid-v20261212-part2of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261213-part2of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261213/ColorOS17-cupid-full-cupid-v20261213-part2of7.zip",
       "size": 1887446250,
-      "md5": "c3d00dd4f0452eccf86ea911efe52913",
-      "sha256": "af27c0537c342e12798e85d35604d56ff24b0ae03f3ea7cb1813da683ff70209"
+      "md5": "2289f66545f2ed7244ab91f666a12a6b",
+      "sha256": "6546b9fbbf4cdfc6e5fb27cb6d6d5989491d55cb9384a1da44d04d8fa7dd0a92"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261212-part3of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261212/ColorOS17-cupid-full-cupid-v20261212-part3of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261213-part3of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261213/ColorOS17-cupid-full-cupid-v20261213-part3of7.zip",
       "size": 1887446253,
-      "md5": "87d00bbd803b17ef5a427266679fd11f",
-      "sha256": "1d6a763862b439eee49e6411ec1d4d09d339e23c0e794e61bc2cf8f171e2f316"
+      "md5": "77f1206377616e21fb889ff578a6679a",
+      "sha256": "4974cc13901af8cafd2f6352b251d4225b2542cfeee5530c7d3028d3a1b75ad4"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261212-part4of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261212/ColorOS17-cupid-full-cupid-v20261212-part4of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261213-part4of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261213/ColorOS17-cupid-full-cupid-v20261213-part4of7.zip",
       "size": 1887446253,
-      "md5": "c588d0db45c394f040cfa6c6bd09b369",
-      "sha256": "775d992779dcfca2bf339e5bfd0503259afb4f506e0b1cf1b1a0344983890498"
+      "md5": "bf16311409af54973ffe070e5744a93d",
+      "sha256": "64e4c4ed7bbf1c64bfac5d9fe631b19e57d76b05ee050c870fb0384d4f2b6d73"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261212-part5of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261212/ColorOS17-cupid-full-cupid-v20261212-part5of7.zip",
-      "size": 1157625135,
-      "md5": "d7a17e6a065138aa8a9e10b896668ce1",
-      "sha256": "d7cbcc20d4f2a7d47378b8768a1e477d76fa0d98db3390977f55eca325cedcbe"
+      "name": "ColorOS17-cupid-full-cupid-v20261213-part5of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261213/ColorOS17-cupid-full-cupid-v20261213-part5of7.zip",
+      "size": 1157633327,
+      "md5": "59d36273081cafb03a1abc513203ea1d",
+      "sha256": "ddf24b2fe13ac4c0303fd839ec99c8cfe096ed341d5115a56f9c045f68c9a001"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261212-part6of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261212/ColorOS17-cupid-full-cupid-v20261212-part6of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261213-part6of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261213/ColorOS17-cupid-full-cupid-v20261213-part6of7.zip",
       "size": 1856414979,
-      "md5": "a7dde59d07101a21508e9d626b4fb627",
-      "sha256": "6719511bbd2475d126f608bb438bd52de292513ede7323406f7ee178de5daaf3"
+      "md5": "5a2cb692754d239ef53a78252d9fa938",
+      "sha256": "8ae2f66258baaf4f11f714dd63ba288242f80a3395cc51e94f16fe34a4a07944"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261212-part7of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261212/ColorOS17-cupid-full-cupid-v20261212-part7of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261213-part7of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261213/ColorOS17-cupid-full-cupid-v20261213-part7of7.zip",
       "size": 311657998,
-      "md5": "903f5597f1bd35bd880f60fb6f31c8bc",
-      "sha256": "f47418e889e06363a21fcba54ea5dcdaf7f8a066849c2b37ece75fb0ceab8174"
+      "md5": "b29912c6248d05f6f9cc90de7110047c",
+      "sha256": "b66ddfef09cd078f5c893eab3ebe0e4475fff3ee78d5917d1845b2aa06a07909"
     }
   ]
 }
