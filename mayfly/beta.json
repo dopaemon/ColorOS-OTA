@@ -1,71 +1,69 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261212,
-  "ota_version": "CPH2653_17.0.0.102_mayfly_20261212",
+  "version_code": 20261213,
+  "ota_version": "CPH2653_17.0.0.102_mayfly_20261213",
   "rom_version": "CPH2653_17.0.0.102(EX01)",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 • Mayfly (20261212 + FOD Anim, EIS, ColorTemp & Brightness Fix)",
+  "title": "ColorOS 17.0 • Mayfly (20261213 + Screen-Off FOD & Brightness Curve Fix)",
   "security_patch": "2026-10-05",
   "ota_type": "full",
   "changelog_url": "",
   "changelog": [
-    "Sửa triệt để lỗi cảm biến vân tay trong màn hình (FOD) chỉ hiện vòng tròn trắng mà không chạy hiệu ứng ColorOS 17: bổ sung gửi sự kiện SensorOverlays.show(8/9) từ XiaomiFod để kích hoạt đầy đủ hiệu ứng FOD ColorOS 17 (WaterRipple/HuanYing/âm thanh chạm), chống lặp sự kiện chạm kép theo downTime và nâng cờ IDisplayPanelFeature(0xd3) lên 0x410 (LOCAL_HBM | LOCAL_HBM_ACCEL) giúp lớp OnScreenFingerprintPressedIcon trong suốt mà vẫn giữ bản sửa lỗi màn hình tối ở độ sáng tối thiểu.",
-    "Tăng biên độ hiệu ứng Nhiệt độ màu màn hình (XiaomiRgbBallBoost) trong Cài đặt -> Chế độ màu màn hình để mắt người nhận rõ sắc ấm/lạnh thay vì thay đổi quá nhỏ.",
-    "Sửa lỗi bật 2 chế độ Chống rung khi quay video (EIS 0x9000 / 0x9002) trong MiuiCamera bị lỗi/treo camera: bổ sung đầy đủ plugin libmis_plugin_morpho.so và libmis_plugin_vidhance.so vào vendor.",
-    "Khắc phục triệt để tình trạng mở Facebook (hoặc nội dung HDR/EDR) khi đang để độ sáng cao nhất bị giảm sáng giao diện (tắt ro.oplus.display.edr.enable không tương thích trên DPU Xiaomi).",
-    "Tích hợp sẵn kernel DoraCore 6.6.164-rc1 + OrangeFox Recovery (đồng bộ 261 module, giữ nguyên 100% /data) và đồng bộ ASSETS_REPO sang dopaemon/ColorOS-SM8450."
+    "Sửa triệt để lỗi thanh trượt độ sáng màn hình từ 50% đến 100% gần như không thay đổi: bổ sung XiaomiBrightnessCurve ánh xạ đường cong độ sáng cảm nhận ColorOS (mPanelNits) sang dải DBV tuyến tính của tấm nền TCL CSOT 42_02_0a (0%–100% thủ công mượt đều theo CIE L* từ 3–500 nit / DBV 14–2047; ngoài nắng HBM tự động lên 500–900 nit / DBV 2048–4095).",
+    "Sửa lỗi vân tay trong màn hình (FOD) không hoạt động khi tắt màn hình: kích hoạt cờ oplus.hardware.fingerprint.unlock_without_icon.support giúp ColorOS giữ phiên xác thực vân tay khi tắt màn, kết nối cảm biến chạm màn tắt org.lineageos.sensor.udfps qua XiaomiFodScreenOff, cấp nguồn tấm nền đồng bộ trước khi bật local_hbm (tránh -EAGAIN) và tự trả màn hình về trạng thái tắt/AOD khi xác thực thất bại hoặc nhấc tay.",
+    "Giữ nguyên toàn bộ cải tiến từ 20261212 (hiệu ứng FOD ColorOS 17, chống rung video EIS Morpho/Vidhance, nhiệt độ màu RGB, chống giảm sáng khi mở Facebook/EDR) và kernel DoraCore 6.6.164-rc1 + OrangeFox Recovery."
   ],
   "packages": [
     {
-      "name": "ColorOS17-mayfly-full-mayfly-v20261212-part1of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261212/ColorOS17-mayfly-full-mayfly-v20261212-part1of7.zip",
+      "name": "ColorOS17-mayfly-full-mayfly-v20261213-part1of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261213/ColorOS17-mayfly-full-mayfly-v20261213-part1of7.zip",
       "size": 1058022,
-      "md5": "db8772750f444ac20a07860063b38cf0",
-      "sha256": "6ee1083640cb2598404db2678333f65e32ea7c7479fb76d4e5c5234f8ba8f0ec"
+      "md5": "d10e5023c62ba04268da08563e6398f8",
+      "sha256": "1d5378d6651747ee52a14764f9971beeb6954403949ed949ec6633c74cf6dd0e"
     },
     {
-      "name": "ColorOS17-mayfly-full-mayfly-v20261212-part2of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261212/ColorOS17-mayfly-full-mayfly-v20261212-part2of7.zip",
+      "name": "ColorOS17-mayfly-full-mayfly-v20261213-part2of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261213/ColorOS17-mayfly-full-mayfly-v20261213-part2of7.zip",
       "size": 1887446251,
-      "md5": "b880ab98d9cb0c2b6ff94ca2dbc124ea",
-      "sha256": "0707c9a8765f78b3918794084020d909bffa3b91f2df84f28579c16d0de8a14c"
+      "md5": "3a422ddbdf7822c7c0b7381241f29cd9",
+      "sha256": "03baca52ef799222fa3f528091bb67fe1e5930a2dfefdbf19b8af9f02a937c0b"
     },
     {
-      "name": "ColorOS17-mayfly-full-mayfly-v20261212-part3of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261212/ColorOS17-mayfly-full-mayfly-v20261212-part3of7.zip",
+      "name": "ColorOS17-mayfly-full-mayfly-v20261213-part3of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261213/ColorOS17-mayfly-full-mayfly-v20261213-part3of7.zip",
       "size": 1887446254,
-      "md5": "3fc9cc43a31eb01a155c9805a09244c2",
-      "sha256": "81b02c48d6707d419cf020a9450b7dffadd7fc1a854049a74ae3062840200303"
+      "md5": "2ba8d0fe82f264997ec3881562a5938f",
+      "sha256": "52b62e5ebbf07d6c17a5c6989480c9dcd674f14a3185922d112843a000da48d6"
     },
     {
-      "name": "ColorOS17-mayfly-full-mayfly-v20261212-part4of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261212/ColorOS17-mayfly-full-mayfly-v20261212-part4of7.zip",
-      "size": 1856718062,
-      "md5": "dfa77e69665fa6dc2b08a4f02ed41928",
-      "sha256": "a530bdf4d967d5a4c19d687e9b081eebb71e0aecbf0998055d00b36c8951e54f"
+      "name": "ColorOS17-mayfly-full-mayfly-v20261213-part4of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261213/ColorOS17-mayfly-full-mayfly-v20261213-part4of7.zip",
+      "size": 1856726254,
+      "md5": "39186d1dfb8a60768616a03c36487a03",
+      "sha256": "18b3ace14af971762c0f029ed99751b44531d5aca748849086439a28f5796943"
     },
     {
-      "name": "ColorOS17-mayfly-full-mayfly-v20261212-part5of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261212/ColorOS17-mayfly-full-mayfly-v20261212-part5of7.zip",
+      "name": "ColorOS17-mayfly-full-mayfly-v20261213-part5of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261213/ColorOS17-mayfly-full-mayfly-v20261213-part5of7.zip",
       "size": 1156789518,
-      "md5": "1b8441961c0c06b812eddf26ef9174af",
-      "sha256": "c57931146ac4950797d038f22bc0120e0c47904853b42af0f437bbbb600372ac"
+      "md5": "27655cce60a1ab4defb9b7f735ed8718",
+      "sha256": "b2c5bb1cfc1a8278f255b4fa17164c04217b1da6ed0a624b8f8d422b574b833f"
     },
     {
-      "name": "ColorOS17-mayfly-full-mayfly-v20261212-part6of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261212/ColorOS17-mayfly-full-mayfly-v20261212-part6of7.zip",
+      "name": "ColorOS17-mayfly-full-mayfly-v20261213-part6of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261213/ColorOS17-mayfly-full-mayfly-v20261213-part6of7.zip",
       "size": 1887446254,
-      "md5": "062bb6650bd54ef50b364c41ac19e8ac",
-      "sha256": "7bd9085975e2002017a4707d4ecac4e1cac46eaf3fac35f45c0ff2eee1a14d19"
+      "md5": "92d85364ab704b3e24fd6fb86050afcd",
+      "sha256": "5f54889c78c3c3cf6a7b084d55222b651ad8bf4cd2a3b6406a2977cd9fb44520"
     },
     {
-      "name": "ColorOS17-mayfly-full-mayfly-v20261212-part7of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261212/ColorOS17-mayfly-full-mayfly-v20261212-part7of7.zip",
+      "name": "ColorOS17-mayfly-full-mayfly-v20261213-part7of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/mayfly-v20261213/ColorOS17-mayfly-full-mayfly-v20261213-part7of7.zip",
       "size": 484370003,
-      "md5": "1dd3587060acc398f9e4350c15b7748a",
-      "sha256": "12f88abfd189574812021dc4957fdf4eebabf976e0f667a40633305f2d0b6d85"
+      "md5": "161afe03163e7f19bcfc1fccc89c341f",
+      "sha256": "0e68e0140109bed65650b96b89dfdf591890b34ecfcda1343de004f1f49f1ee6"
     }
   ]
 }
