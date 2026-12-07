@@ -12,7 +12,7 @@
   "changelog_url": "",
   "changelog": [
     "Sửa triệt để lỗi liệt cảm ứng & phím cứng OrangeFox Recovery sau cập nhật OTA: vô hiệu hóa Reflash_Current_TWRP() & tw_auto_reflashtwrp, xóa /ramdisk-files.txt* ngay đầu mọi slice OTA, đồng bộ 261 module DoraCore 6.6.164-rc1 và flash đồng thời cả recovery_a lẫn recovery_b. Lưu ý cho máy ở bản cũ đang bị liệt cảm ứng recovery: nếu có đặt mã PIN/mật khẩu màn hình khóa, chỉ cần tạm tắt khóa màn hình về Không (None) trước khi bấm Cài đặt ngay để OpenRecoveryScript tự chạy không dừng ở màn nhập PIN (lên máy xong bật lại PIN bình thường), hoặc flash file rời OrangeFox-R12.0-cupid-DoraCore.img đính kèm trên Release qua KernelSU/Fastboot.",
-    "Sửa lỗi Play Store không tìm thấy bản cập nhật ứng dụng & chuẩn hóa Verified Boot / DLKM: bổ sung MayflyVendingGuard khôi phục Build.VERSION.SDK_INT thật (37 / Android 17) riêng cho com.android.vending khi module Zygisk PIF hạ SDK xuống 32 (không chạm GMS), nạp cmdline verifiedbootstate=green trước bootconfig trong init, và đồng bộ fingerprint vendor_dlkm/system_dlkm. Sau khi cập nhật, hãy Xóa dữ liệu (Clear Data) Cửa hàng Google Play 1 lần để nạp lại danh sách cập nhật ứng dụng ngay.",
+    "Sửa lỗi Play Store không tìm thấy bản cập nhật ứng dụng & chuẩn hóa Verified Boot / DLKM: bổ sung MayflyVendingGuard (tương thích Android 17 ART targetSdk 37) khôi phục Build.VERSION.SDK_INT thật (37 / Android 17) riêng cho com.android.vending khi module Zygisk PIF hạ SDK xuống 32 (không chạm GMS), nạp cmdline verifiedbootstate=green trước bootconfig trong init, và đồng bộ fingerprint vendor_dlkm/system_dlkm. Sau khi cập nhật, hãy Xóa dữ liệu (Clear Data) Cửa hàng Google Play 1 lần để nạp lại danh sách cập nhật ứng dụng ngay.",
     "Hạ nhiệt toàn diện Snapdragon 8 Gen 1 (SM8450 Samsung 4LPE) giữ nguyên 100% sạc nhanh 67W & độ mượt 120 Hz: tắt CASS trả điều phối về WALT EAS, hạ sàn nhân nghỉ 307 MHz, gom toàn bộ tiến trình nền (background/h-background) về cụm nhân nhỏ CPU 0-3, áp trần V-F 15°C chống vọt áp 4LPE trên đủ 6 cấu hình thermal-*.conf (CPU7 <= 2.05 GHz, CPU4 <= 2.23 GHz, GPU <= 599 MHz, giữ nguyên đường sạc 67W), tách riêng xung cuộn danh sách thường (1.15 GHz) khỏi kéo Drawer/QS blur (1.34-1.44 GHz + GPU 421 MHz), nối nhiệt độ pin MayflyHoraeThermal để tự hoãn dex2oat nền khi >= 38°C và tắt nén ZRAM trên nhân lớn.",
     "Giữ nguyên toàn bộ cải tiến trước đó (NFC SN100U quét thẻ/CCCD, sạc nhanh 67W, vân tay tắt màn hình, thanh độ sáng CIE L*, O-Haptics 4.2V, Dolby Atmos) kèm kernel DoraCore 6.6.164-rc1."
   ],
@@ -21,50 +21,50 @@
       "name": "ColorOS17-cupid-full-cupid-v20261216-part1of7",
       "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part1of7.zip",
       "size": 1058083,
-      "md5": "091d6cc5ca54921806753e6f390d5d9e",
-      "sha256": "d91ec617f6b7f0af71466c9fb067aed7b222111c098a81d89c2b96b6a4375d30"
+      "md5": "69c83d5003fe163a7485bac61b9f7f93",
+      "sha256": "f487cd3c87869287dfe29482edd6ed968bcaa41c866847c8d1ada787f3bde996"
     },
     {
       "name": "ColorOS17-cupid-full-cupid-v20261216-part2of7",
       "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part2of7.zip",
       "size": 1887446312,
-      "md5": "3cf13aab8b9914903f55375d31552407",
-      "sha256": "27b412d3c3a9a7f5453d92502015af2a1847f6d80288795095711c4f15a8ca4a"
+      "md5": "0b7219a1bdbe72a5d68fbf8086731344",
+      "sha256": "976914185f0dcaa65f73f5b96f1ee7061e79d2af1f835547396380cdb97dbb75"
     },
     {
       "name": "ColorOS17-cupid-full-cupid-v20261216-part3of7",
       "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part3of7.zip",
       "size": 1887446315,
-      "md5": "6d7bead528b69b8fa68a6eccaa073e6f",
-      "sha256": "7024e7dc6be1d96272525df082a4f17d0a54ea9f1a6f96d4e740633179fb086b"
+      "md5": "8058a6568f3db360702a8f14bd8538e2",
+      "sha256": "36f47cb32ae88eed4efbac77eb22be1bff880e6c309577e76d9308df40cfcee8"
     },
     {
       "name": "ColorOS17-cupid-full-cupid-v20261216-part4of7",
       "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part4of7.zip",
       "size": 1887446315,
-      "md5": "9804e322449718f00c8f18387b2caab9",
-      "sha256": "c8e30e90f2bb11fd2671a8291a329c42e927eb1c919b2347f6b3b48e06c3888b"
+      "md5": "9f89aa003ad64795bc6574610608150b",
+      "sha256": "b4a5e5210ad34028ff64c2cc606876befec26d13a484fe3359954530384c0542"
     },
     {
       "name": "ColorOS17-cupid-full-cupid-v20261216-part5of7",
       "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part5of7.zip",
       "size": 1157637485,
-      "md5": "bed65d95e432b74e0313e26f414506ac",
-      "sha256": "a94d242a0e785c72ae648d0fb7deeaade2f59b48d8c1a9679339bef326e694a4"
+      "md5": "342ae253e04c56b187b216a70d3d606d",
+      "sha256": "0a7ecdeb6e9c763ec7c2e25baa558c39a5fe2c09d777b0b98aaf04e34def4e33"
     },
     {
       "name": "ColorOS17-cupid-full-cupid-v20261216-part6of7",
       "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part6of7.zip",
       "size": 1856415041,
-      "md5": "434904da86ed231abe78163bab329925",
-      "sha256": "a4d4d651577cdd0d57c5e56a5dde9e08dd3779abd0637e5436ea1592059c8623"
+      "md5": "3e52f7b59064bac1a9b64b553b6bceaf",
+      "sha256": "97cb07cb316a61b924316de4ba1558a33b42790e4b2e1cdab91eb167069e85f5"
     },
     {
       "name": "ColorOS17-cupid-full-cupid-v20261216-part7of7",
       "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part7of7.zip",
       "size": 311436942,
-      "md5": "2e04f22e08f49dee8b72ae7e51883fa2",
-      "sha256": "e1febeeea486066fd7b0f899976fbd03e1d13779abec68f5dcb80a19c93fea11"
+      "md5": "0fb6760c67076ffcb6b66a5f360116df",
+      "sha256": "279076442ea8dd5e70c433aee9a720bf7475447bbfc2d5bbf212bcf506c40aa6"
     }
   ]
 }
