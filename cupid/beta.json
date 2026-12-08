@@ -1,70 +1,70 @@
 {
   "channel": "beta",
   "version_type": "Phiên bản Beta",
-  "version_code": 20261216,
-  "ota_version": "CPH2653_17.0.0.102_cupid_20261216",
+  "version_code": 20261217,
+  "ota_version": "CPH2653_17.0.0.102_cupid_20261217",
   "rom_version": "CPH2653_17.0.0.102(EX01)",
   "coloros_version": "ColorOS 17.0",
   "android_version": "Android 17",
-  "title": "ColorOS 17.0 • Cupid (20261216 + Recovery DoraCore, Play Store & Hạ nhiệt 8 Gen 1)",
+  "title": "ColorOS 17.0 • Cupid (20261217 + Aperture Camera, MTP OrangeFox & Hạ nhiệt 8 Gen 1)",
   "security_patch": "2026-10-01",
   "ota_type": "full",
   "changelog_url": "",
   "changelog": [
-    "Sửa triệt để lỗi liệt cảm ứng & phím cứng OrangeFox Recovery sau cập nhật OTA: vô hiệu hóa Reflash_Current_TWRP() & tw_auto_reflashtwrp, xóa /ramdisk-files.txt* ngay đầu mọi slice OTA, đồng bộ 261 module DoraCore 6.6.164-rc1 và flash đồng thời cả recovery_a lẫn recovery_b. Lưu ý cho máy ở bản cũ đang bị liệt cảm ứng recovery: nếu có đặt mã PIN/mật khẩu màn hình khóa, chỉ cần tạm tắt khóa màn hình về Không (None) trước khi bấm Cài đặt ngay để OpenRecoveryScript tự chạy không dừng ở màn nhập PIN (lên máy xong bật lại PIN bình thường), hoặc flash file rời OrangeFox-R12.0-cupid-DoraCore.img đính kèm trên Release qua KernelSU/Fastboot.",
-    "Sửa lỗi Play Store không tìm thấy bản cập nhật ứng dụng & chuẩn hóa Verified Boot / DLKM: bổ sung MayflyVendingGuard (tương thích Android 17 ART targetSdk 37) khôi phục Build.VERSION.SDK_INT thật (37 / Android 17) riêng cho com.android.vending khi module Zygisk PIF hạ SDK xuống 32 (không chạm GMS), nạp cmdline verifiedbootstate=green trước bootconfig trong init, và đồng bộ fingerprint vendor_dlkm/system_dlkm. Sau khi cập nhật, hãy Xóa dữ liệu (Clear Data) Cửa hàng Google Play 1 lần để nạp lại danh sách cập nhật ứng dụng ngay.",
-    "Hạ nhiệt toàn diện Snapdragon 8 Gen 1 (SM8450 Samsung 4LPE) giữ nguyên 100% sạc nhanh 67W & độ mượt 120 Hz: tắt CASS trả điều phối về WALT EAS, hạ sàn nhân nghỉ 307 MHz, gom toàn bộ tiến trình nền (background/h-background) về cụm nhân nhỏ CPU 0-3, áp trần V-F 15°C chống vọt áp 4LPE trên đủ 6 cấu hình thermal-*.conf (CPU7 <= 2.05 GHz, CPU4 <= 2.23 GHz, GPU <= 599 MHz, giữ nguyên đường sạc 67W), tách riêng xung cuộn danh sách thường (1.15 GHz) khỏi kéo Drawer/QS blur (1.34-1.44 GHz + GPU 421 MHz), nối nhiệt độ pin MayflyHoraeThermal để tự hoãn dex2oat nền khi >= 38°C và tắt nén ZRAM trên nhân lớn.",
-    "Giữ nguyên toàn bộ cải tiến trước đó (NFC SN100U quét thẻ/CCCD, sạc nhanh 67W, vân tay tắt màn hình, thanh độ sáng CIE L*, O-Haptics 4.2V, Dolby Atmos) kèm kernel DoraCore 6.6.164-rc1."
+    "Đặt LineageOS Aperture làm Camera chính toàn hệ thống & tắt mặc định MiuiCamera (bật lại tự do trong Cài đặt): tích hợp Aperture Camera gốc LineageOS 24 mở đủ toàn bộ ống kính phụ + quay 60fps FHD/UHD + QR Scanner + Google Lens, nối đầy đủ icon thanh dock Launcher, cử chỉ màn tắt vẽ chữ O, vuốt Camera màn hình khóa và phím cứng mở nhanh. MiuiCamera native Xiaomi 12 vẫn được cài sẵn nhưng tắt mặc định — vào Cài đặt → Ứng dụng → Quản lý ứng dụng → Máy ảnh (com.android.camera) bấm Bật/Tắt bất cứ lúc nào (lựa chọn được giữ nguyên qua các lần khởi động lại và cập nhật OTA).",
+    "Sửa triệt để lỗi mất MTP & rớt kết nối ADB trong OrangeFox R12.0 Recovery trên DoraCore GKI 6.6: chuẩn hóa init.recovery.usb.rc theo FunctionFS (chờ đủ sys.usb.ffs.mtp.ready=1 trước khi bind UDC cho cả mtp và mtp,adb, tách riêng no_disconnect=1 cho mtp, reset trạng thái khi adbd khởi động lại và bỏ ép dwc3_msm/mode), đồng thời giữ nguyên cơ chế chống liệt cảm ứng OrangeFox hậu OTA (vô hiệu hóa Reflash_Current_TWRP, đồng bộ 261 module DoraCore 6.6.164-rc1, flash cả recovery_a & recovery_b và đính kèm file rời OrangeFox-R12.0-cupid-DoraCore.img trên Release).",
+    "Sửa lỗi Play Store không tìm thấy bản cập nhật ứng dụng & chuẩn hóa Verified Boot / DLKM (từ v20261216): MayflyVendingGuard (tương thích Android 17 ART targetSdk 37) khôi phục Build.VERSION.SDK_INT=37 riêng cho com.android.vending khi module Zygisk PIF hạ SDK xuống 32 (không chạm GMS), nạp cmdline verifiedbootstate=green trước bootconfig trong init và đồng bộ fingerprint vendor_dlkm/system_dlkm. Nếu từ bản <= 20261215 lên, hãy Xóa dữ liệu (Clear Data) Cửa hàng Google Play 1 lần.",
+    "Hạ nhiệt toàn diện Snapdragon 8 Gen 1 (SM8450 Samsung 4LPE) giữ nguyên 100% sạc nhanh 67W & độ mượt 120 Hz + trọn bộ tính năng trước đó: tắt CASS trả điều phối về WALT EAS, hạ sàn nhân nghỉ 307 MHz, khóa tiến trình nền ở CPU 0-3, áp trần V-F 15°C trên đủ 6 cấu hình thermal-*.conf, tách xung cuộn danh sách thường khỏi kéo QS blur, hoãn dex2oat nền khi >= 38°C, kèm NFC SN100U quét thẻ/CCCD, vân tay tắt màn hình, thanh sáng CIE L*, EIS, O-Haptics 4.2V và Dolby Atmos trên kernel DoraCore 6.6.164-rc1."
   ],
   "packages": [
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261216-part1of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part1of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261217-part1of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261217/ColorOS17-cupid-full-cupid-v20261217-part1of7.zip",
       "size": 1058083,
-      "md5": "69c83d5003fe163a7485bac61b9f7f93",
-      "sha256": "f487cd3c87869287dfe29482edd6ed968bcaa41c866847c8d1ada787f3bde996"
+      "md5": "2cf67e98bdb2e669254d6cc836594f39",
+      "sha256": "187c47580a4a606e6e765c9cee46bf4b03ca2e2c27b6001c305819e2f59eec7d"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261216-part2of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part2of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261217-part2of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261217/ColorOS17-cupid-full-cupid-v20261217-part2of7.zip",
       "size": 1887446312,
-      "md5": "0b7219a1bdbe72a5d68fbf8086731344",
-      "sha256": "976914185f0dcaa65f73f5b96f1ee7061e79d2af1f835547396380cdb97dbb75"
+      "md5": "bded34b498525f4c33f9bf17117c19ae",
+      "sha256": "1e8ddff456fabe62e5d47645e70300c40295b7c443bbf15012bffb86a7b9b213"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261216-part3of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part3of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261217-part3of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261217/ColorOS17-cupid-full-cupid-v20261217-part3of7.zip",
       "size": 1887446315,
-      "md5": "8058a6568f3db360702a8f14bd8538e2",
-      "sha256": "36f47cb32ae88eed4efbac77eb22be1bff880e6c309577e76d9308df40cfcee8"
+      "md5": "3d1503ec07a824931eaf812a4f2e3858",
+      "sha256": "e702a07fe27d65cd380aa33c6a9dd92d6756689e64b2d5666d3f6ae22ea253b3"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261216-part4of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part4of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261217-part4of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261217/ColorOS17-cupid-full-cupid-v20261217-part4of7.zip",
       "size": 1887446315,
-      "md5": "9f89aa003ad64795bc6574610608150b",
-      "sha256": "b4a5e5210ad34028ff64c2cc606876befec26d13a484fe3359954530384c0542"
+      "md5": "dea3ab9fadae7a9c675ae27ec3cb2831",
+      "sha256": "e411b37fd2d5761f705a31f48ad195ccfe348cd6a8351ea522555510c53ccebf"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261216-part5of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part5of7.zip",
-      "size": 1157637485,
-      "md5": "342ae253e04c56b187b216a70d3d606d",
-      "sha256": "0a7ecdeb6e9c763ec7c2e25baa558c39a5fe2c09d777b0b98aaf04e34def4e33"
+      "name": "ColorOS17-cupid-full-cupid-v20261217-part5of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261217/ColorOS17-cupid-full-cupid-v20261217-part5of7.zip",
+      "size": 1162786157,
+      "md5": "4ce64f049c7f31c881469d5449163764",
+      "sha256": "36b7a78c8a281399118060ca807b90a269c01d9633dccfe7934a6c158027ee64"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261216-part6of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part6of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261217-part6of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261217/ColorOS17-cupid-full-cupid-v20261217-part6of7.zip",
       "size": 1856415041,
-      "md5": "3e52f7b59064bac1a9b64b553b6bceaf",
-      "sha256": "97cb07cb316a61b924316de4ba1558a33b42790e4b2e1cdab91eb167069e85f5"
+      "md5": "602024da3e10711e44b6f42442651682",
+      "sha256": "8e801679a9b75db1c64d0f639cfacddc763e966e28b0e34146772d5c7ef49a88"
     },
     {
-      "name": "ColorOS17-cupid-full-cupid-v20261216-part7of7",
-      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261216/ColorOS17-cupid-full-cupid-v20261216-part7of7.zip",
+      "name": "ColorOS17-cupid-full-cupid-v20261217-part7of7",
+      "url": "https://github.com/dopaemon/ColorOS-OTA/releases/download/cupid-v20261217/ColorOS17-cupid-full-cupid-v20261217-part7of7.zip",
       "size": 311436942,
-      "md5": "0fb6760c67076ffcb6b66a5f360116df",
-      "sha256": "279076442ea8dd5e70c433aee9a720bf7475447bbfc2d5bbf212bcf506c40aa6"
+      "md5": "03c4d0ec2f5de347f2c13112b74bd57b",
+      "sha256": "31104f20ece73c1c27d5fe1963e0c5833a380f02a47a0bb4442be6d3b2a78e11"
     }
   ]
 }
